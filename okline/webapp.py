@@ -6990,6 +6990,8 @@ INDEX_HTML = r"""<!doctype html>
       "errors.state_file_unreadable": {th: "ไฟล์ข้อมูลของ LinePassport อ่านไม่ได้ และเก็บสำเนาไว้ไม่ได้ (ดิสก์อาจเต็ม) จึงไม่บันทึกทับไฟล์นั้น โปรดเพิ่มพื้นที่ว่างบนดิสก์แล้วลองอีกครั้ง", en: "A LinePassport data file cannot be read and no copy of it could be kept (the disk may be full), so it is not saved over. Make room on the disk and try again."},
       "errors.server_stopping": {th: "ยังไม่ได้ส่ง เพราะ LinePassport กำลังปิดอยู่ ลองส่งอีกครั้งเมื่อเปิดกลับมาแล้ว", en: "Not sent: LinePassport is stopping. Try again once it runs again."},
       "errors.schedule_changed": {th: "ยังไม่ได้ส่ง: งานนี้ถูกเปลี่ยนหรือถูกลบไประหว่างนั้น โปรดลองอีกครั้ง", en: "Not sent: the schedule changed meanwhile. Try again."},
+      "errors.schedule_nothing_missed": {th: "ไม่มีแชทที่ต้องส่งซ้ำ: ไม่มีแชทใดที่ยังไม่ได้รับจากการส่งรอบล่าสุด", en: "Nothing to send again: no chat is left that missed this schedule's last send."},
+      "errors.schedule_report_changed": {th: "ผลการส่งรอบล่าสุดของงานนี้เปลี่ยนไปจากที่หน้านี้แสดง โปรดดูอีกครั้งก่อนส่งซ้ำ", en: "This schedule's last send has changed since the page showed it. Look again before trying again."},
       "errors.schedule_cut_ended": {th: "ไม่ได้ส่งอะไรเพิ่ม: งานนี้ถูกตัดกลางคันหลังจากทุกแชทถึงคิวไปแล้ว เหลือเพียงบันทึกผลการส่ง ดูผลได้ที่งานนี้ ถ้าต้องการส่งให้ทุกแชทอีกครั้ง ให้กดส่งอีกรอบ", en: "Nothing was sent: this send had been cut short after every chat had its turn, and only its end was left to write down. The schedule shows what it reached. Send it again to send to every chat."},
       "errors.schedules_unsaved": {th: "ยังไม่ได้ส่ง เพราะตอนนี้บันทึกงานส่งตามเวลาไม่ได้ โปรดลองอีกครั้งในอีกสักครู่", en: "Not sent: the schedules cannot be saved right now. Try again in a moment."},
       "errors.line_login_required": {th: "ต้องเข้าสู่ระบบ LINE ใหม่", en: "LINE login is required again."},
@@ -7015,6 +7017,7 @@ INDEX_HTML = r"""<!doctype html>
       "toast.schedule_created": {th: "สร้างตารางเวลาแล้ว", en: "Schedule created"},
       "toast.schedule_sent": {th: "ส่งตามตารางแล้ว", en: "Schedule sent"},
       "toast.schedule_queued": {th: "เริ่มส่งแล้ว จะทยอยส่งให้ทีละแชท", en: "Sending started: it goes to each chat in turn"},
+      "toast.retry_left": {th: "ยังมีแชทที่ไม่ได้รับ ดูรายละเอียดที่งานนี้", en: "Some chats still did not get it: see the schedule."},
       "toast.stuck_jobs_cleared": {th: "เคลียร์งานค้างแล้ว {n} งาน", en: "Cleared {n} stuck job(s)"},
       "toast.no_stuck_jobs": {th: "ไม่มีงานค้างให้เคลียร์", en: "No stuck jobs to clear"},
       "toast.select_target_first": {th: "เลือกแชทหรือกรอกปลายทางก่อน", en: "Select a chat or enter a target first"},
@@ -7032,6 +7035,7 @@ INDEX_HTML = r"""<!doctype html>
       "toast.ai_cleared": {th: "ลบคีย์แล้ว", en: "API key removed"},
       "confirm.ai_clear": {th: "ลบ API Key นี้?", en: "Remove this API key?"},
       "confirm.run_now": {th: "ส่งข้อความตอนนี้เลยหรือไม่?", en: "Send this message right now?"},
+      "confirm.run_now_again": {th: "ส่งข้อความนี้ให้ทุกแชทตอนนี้เลยหรือไม่? {n} แชทที่ได้รับรอบล่าสุดไปแล้วจะได้รับซ้ำ", en: "Send this message to every chat right now? The {n} that got the last send get it again."},
       "confirm.delete_schedule": {th: "ลบตารางเวลานี้?", en: "Delete this schedule?"},
       "confirm.delete_user": {th: "ลบผู้ใช้ {name}?", en: "Delete user {name}?"},
       "confirm.clear_bot_logs": {th: "ล้าง บันทึกการทำงาน ทั้งหมดของบัญชีนี้?", en: "Clear all logs for this account?"},
@@ -7070,6 +7074,7 @@ INDEX_HTML = r"""<!doctype html>
       "botlog.action.schedule.clear_stuck": {th: "เคลียร์งานค้าง", en: "Stuck job cleared"},
       "botlog.action.schedule.run.start": {th: "เริ่มส่งตามเวลา", en: "Bot run started"},
       "botlog.action.schedule.run.resume": {th: "ส่งต่อให้แชทที่เหลือ", en: "Send went on with the remaining chats"},
+      "botlog.action.schedule.run.again": {th: "ส่งซ้ำให้แชทที่ยังไม่ได้รับ", en: "Sent again to the chats that missed it"},
       "botlog.action.schedule.run.success": {th: "ส่งสำเร็จ", en: "Send succeeded"},
       "botlog.action.schedule.run.error": {th: "ส่งผิดพลาด", en: "Send failed"},
       "botlog.action.schedule.run.missed": {th: "ข้ามรอบที่ส่งไม่ทันเวลา", en: "Missed run not sent"},
@@ -11582,12 +11587,95 @@ INDEX_HTML = r"""<!doctype html>
       await loadBotLogs();
     }
 
+    // What Try again goes by, from the report of a schedule's last send: the chats
+    // that got nothing ("missed"), those that may not have got it ("unsure"), and how
+    // many got it, or part of it. Only chats the schedule still sends to count (one
+    // taken off it while the send went out is not tried again), and only a report of
+    // the schedule's last run (it notes the count of runs it was written at).
+    function lastSendChats(job) {
+      const report = job && job.runReport;
+      const last = report && Array.isArray(report.chats) && Number(report.sentCount) === Number(job.sentCount || 0);
+      const targets = job && Array.isArray(job.targets) && job.targets.length ? job.targets : [{mid: job && job.to}];
+      const on = new Set(targets.map((target) => target && target.mid));
+      const chats = last ? report.chats.filter((chat) => chat && on.has(chat.mid)) : [];
+      const named = (states) => chats.filter((chat) => states.includes(chat.state)).map((chat) => chat.name || chat.mid || "");
+      return {missed: named(["failed", "unsent"]), unsure: named(["sending"]), got: named(["sent", "part"]).length};
+    }
+
+    // What the failure banner of a schedule offers, by its status (see jobStatus) and
+    // whether its account has to be connected again:
+    // - "reconnect": connect the account first (nothing can be sent before). Once it
+    //   is connected, a send that left chats out, cut short by the sign-in say, can
+    //   be tried again for those chats, whatever the status still says;
+    // - "missed": Try again, to the chats its last send left out (see lastSendChats);
+    // - "none": every chat got that send, or part of it: nothing to try again;
+    // - "all": Try again as a send to every chat (nobody got it, or nothing says who).
+    function failedJobFix(job, status, disconnected) {
+      const last = lastSendChats(job);
+      const missed = Boolean(last.missed.length || last.unsure.length);
+      if (disconnected ? (status === "login_required" || missed) : (status === "login_required" && !missed)) return "reconnect";
+      if (missed) return "missed";
+      return last.got ? "none" : "all";
+    }
+
+    // Send now goes to every chat of the schedule, also to those that got its last send:
+    // it asks first, with how many those are (from the send's report, or, for a send
+    // from before reports were kept, from its error, "Sent to 2/3 chats. ...").
+    // (On a send that was cut short it goes on with that send: to no chat twice.)
     async function runScheduleNow(id) {
       const accountId = requireAccount();
       if (!accountId) return;
-      if (!confirm(t("confirm.run_now"))) return;
+      const job = (state.schedules || []).find((item) => item.id === id);
+      const partial = /^Sent to (\d+)\/\d+ chats\. /.exec((job && job.lastError) || "");
+      const got = job && sendCutShort(job) ? 0 : (lastSendChats(job).got || (partial ? Number(partial[1]) : 0));
+      if (!confirm(got ? t("confirm.run_now_again", {n: got}) : t("confirm.run_now"))) return;
       const data = await post("/api/schedules/run-now", {id, accountId});
       toast(t(data && data.queued ? "toast.schedule_queued" : "toast.schedule_sent"));
+      await loadSchedules();
+      await loadBotLogs();
+    }
+
+    // Try again after a send that left chats out: only to those that got nothing, and
+    // to one that may not have got it only when the owner ticks its box.
+    async function retryMissedChats(job) {
+      const accountId = requireAccount();
+      if (!accountId) return;
+      const last = lastSendChats(job);
+      const choice = await openModal({
+        title: t("jobs.retry_title"),
+        confirmKey: "jobs.retry_confirm",
+        build: (body) => {
+          body.appendChild(textSpan(last.missed.length ? t("jobs.retry_note", {n: last.missed.length, names: last.missed.join(", ")}) : t("jobs.retry_none"), "muted"));
+          let box = null;
+          if (last.unsure.length) {
+            const label = document.createElement("label");
+            label.className = "checkbox-row";
+            box = document.createElement("input");
+            box.type = "checkbox";
+            label.append(box, textSpan(t("jobs.retry_unsure_box", {n: last.unsure.length, names: last.unsure.join(", ")})));
+            body.appendChild(label);
+            if (!last.missed.length) {
+              // Nothing is sent unless the owner says so: Send waits for the tick.
+              $("modalConfirm").disabled = true;
+              box.addEventListener("change", () => { $("modalConfirm").disabled = !box.checked; });
+            }
+          }
+          return () => ({unsure: Boolean(box && box.checked)});
+        }
+      });
+      $("modalConfirm").disabled = false;
+      if (!choice || (!last.missed.length && !choice.unsure)) return;
+      let data;
+      try {
+        // "report": which send's report the dialog showed. The server refuses when the
+        // schedule has another one by now (it would send to other chats than named).
+        data = await post("/api/schedules/run-now", {id: job.id, accountId, retry: true, unsure: choice.unsure, report: (job.runReport && job.runReport.id) || ""});
+      } catch (err) {
+        await loadSchedules().catch(() => {});  // show how the schedule stands now
+        throw err;
+      }
+      const left = !(data && data.queued) && data && data.schedule && data.schedule.lastError;
+      toast(t(data && data.queued ? "toast.schedule_queued" : (left ? "toast.retry_left" : "toast.schedule_sent")), Boolean(left));
       await loadSchedules();
       await loadBotLogs();
     }
@@ -15128,20 +15216,27 @@ Response guidance: Say goodbye politely and invite the person to return with mor
         const banner = document.createElement("div");
         banner.className = "job-error-banner";
         const [status] = jobStatus(job);
+        // What the banner offers (see failedJobFix): Try again goes by the report of
+        // the send, to the chats that got nothing or may not have got it.
+        const offer = failedJobFix(job, status, accountIsDisconnected(job.accountId));
+        const last = lastSendChats(job);
         // A run that LINE's sign-in cut short names the chats it did not reach.
         const partial = /^Sent to \d+\/\d+ chats\. /.test(job.lastError || "");
         const loginError = t("scheduler.login_required") + (partial ? " · " + job.lastError : "");
-        banner.appendChild(textSpan(t("jobs.failed_banner", {name: job.name || t("scheduler.default_name"), error: status === "login_required" ? loginError : (job.lastError || t("scheduler.error"))})));
+        banner.appendChild(textSpan(t("jobs.failed_banner", {name: job.name || t("scheduler.default_name"), error: offer === "reconnect" ? loginError : (job.lastError || t("scheduler.error"))})));
         const fix = document.createElement("button");
         fix.type = "button";
         fix.className = "primary";
-        if (status === "login_required") {
+        if (offer === "reconnect") {
           fix.textContent = t("jobs.reconnect");
           fix.addEventListener("click", () => {
             const account = state.accounts.find((a) => a.id === job.accountId);
             openReconnect(account || null);
           });
-        } else {
+        } else if (offer === "missed") {
+          fix.textContent = last.missed.length ? t("jobs.retry_missed", {n: last.missed.length}) : t("jobs.retry_unsure", {n: last.unsure.length});
+          fix.addEventListener("click", () => retryMissedChats(job).catch(toastError));
+        } else if (offer === "all") {
           fix.textContent = t("jobs.retry");
           fix.addEventListener("click", () => runScheduleNow(job.id).catch(toastError));
         }
@@ -15149,7 +15244,8 @@ Response guidance: Say goodbye politely and invite the person to return with mor
         edit.type = "button";
         edit.textContent = t("scheduler.edit");
         edit.addEventListener("click", () => openScheduleWizard(job));
-        banner.append(fix, edit);
+        if (offer !== "none") banner.append(fix);
+        banner.append(edit);
         banners.appendChild(banner);
       }
       const ordered = [...state.schedules].sort((a, b) => {
@@ -15183,7 +15279,7 @@ Response guidance: Say goodbye politely and invite the person to return with mor
         if (recent.length) {
           for (const entry of recent) {
             const mark = textSpan(entry.ok ? "✓" : (entry.retry ? "↻" : "✗"), entry.ok ? "ok" : "bad");
-            mark.title = `${String(entry.at || "").replace("T", " ")}${entry.resumed ? " · " + t("jobs.history_resumed") : ""}${entry.error ? " · " + entry.error : ""}`;
+            mark.title = `${String(entry.at || "").replace("T", " ")}${entry.again ? " · " + t("jobs.history_again") : ""}${entry.resumed ? " · " + t("jobs.history_resumed") : ""}${entry.error ? " · " + entry.error : ""}`;
             history.appendChild(mark);
           }
         } else {
@@ -16369,6 +16465,13 @@ Response guidance: Say goodbye politely and invite the person to return with mor
       "jobs.quoted": {th: "“{name}”", en: "\"{name}\""},
       "jobs.reconnect": {th: "เชื่อมต่อใหม่", en: "Reconnect"},
       "jobs.retry": {th: "ลองอีกครั้ง", en: "Try again"},
+      "jobs.retry_missed": {th: "ส่งให้ {n} แชทที่ยังไม่ได้รับ", en: "Send to the {n} that missed it"},
+      "jobs.retry_unsure": {th: "ส่งให้ {n} แชทที่อาจยังไม่ได้รับ", en: "Send to the {n} that may have missed it"},
+      "jobs.retry_title": {th: "ส่งให้แชทที่ยังไม่ได้รับ?", en: "Send to the chats that missed it?"},
+      "jobs.retry_note": {th: "จะส่งให้เฉพาะ {n} แชทที่ยังไม่ได้รับ ได้แก่ {names} (แชทที่ได้รับไปแล้วจะไม่ได้รับซ้ำ)", en: "It goes only to the {n} that got nothing: {names}. The chats that got it get nothing again."},
+      "jobs.retry_none": {th: "ไม่มีแชทที่ยืนยันได้ว่ายังไม่ได้รับ", en: "No chat is known to have missed it."},
+      "jobs.retry_unsure_box": {th: "ส่งให้ {n} แชทที่อาจยังไม่ได้รับด้วย: {names} (ถ้าได้รับไปแล้ว แชทนั้นจะได้รับซ้ำ)", en: "Also send to the {n} that may not have got it: {names}. If it did arrive, they get it twice."},
+      "jobs.retry_confirm": {th: "ส่งเลย", en: "Send"},
       "jobs.status_running": {th: "กำลังส่ง", en: "Sending"},
       "jobs.status_login_required": {th: "ต้องเชื่อมต่อใหม่", en: "Reconnect needed"},
       "jobs.status_error": {th: "ส่งไม่สำเร็จ", en: "Failed"},
@@ -16388,6 +16491,7 @@ Response guidance: Say goodbye politely and invite the person to return with mor
       "jobs.status_queued": {th: "รอคิว (เกินขีดจำกัด)", en: "Queued (over the limit)"},
       "jobs.status_part_sent": {th: "ส่งแล้วบางแชท จะส่งต่อ", en: "Part sent, goes on"},
       "jobs.history_resumed": {th: "ส่งต่อหลังถูกตัดกลางคัน", en: "went on after it was cut short"},
+      "jobs.history_again": {th: "ส่งซ้ำให้แชทที่ยังไม่ได้รับ", en: "sent again to the chats that missed it"},
       "jobs.part_sent_edit": {th: "งานนี้ส่งไปแล้วบางแชทและจะส่งต่อให้แชทที่เหลือ การแก้ไขมีผลกับแชทที่ยังไม่ถึงคิวเท่านั้น ถ้าต้องการส่งข้อความใหม่ให้ทุกแชท ให้สร้างงานใหม่", en: "Some chats already got this send and the rest is still to go: an edit changes only what the chats that have not had their turn get. For a new message to every chat, make a new schedule."},
       "jobs.part_sent_title": {th: "ส่งไปแล้วบางแชท แล้ว LinePassport หยุดทำงานหรือบันทึกงานส่งตามเวลาไม่ได้ งานนี้จะส่งต่อเฉพาะแชทที่ยังไม่ถึงคิว แชทที่ถึงคิวแล้วจะไม่ได้รับซ้ำ", en: "Some chats got it, then LinePassport stopped or could not save the schedules. It goes on with the chats that have not had their turn; no chat gets it twice."},
       "jobs.usage": {th: "ส่งไปแล้ว {hour}/{maxHour} ใน 1 ชม. · {day}/{maxDay} ใน 24 ชม.", en: "Sent {hour}/{maxHour} in 1 h · {day}/{maxDay} in 24 h"},
@@ -23477,8 +23581,10 @@ class WebState:
                     schedule.pop("runningSince", None)
                     schedule.pop("runToken", None)
                     # A run of it that is going on stops before its next chat, and one
-                    # that was cut short has nothing left to go on with.
+                    # that was cut short has nothing left to go on with. Nor is there
+                    # anything left to try again.
                     schedule.pop("runProgress", None)
+                    schedule.pop("runReport", None)
             raw_incoming = self.store.get("incoming_api", {"links": []})
             incoming_data = (
                 copy.deepcopy(raw_incoming)
@@ -27786,9 +27892,18 @@ class WebState:
         items = [s for s in schedules if isinstance(s, dict)]
         recovered = False
         for job in items:
+            note = job.get("runProgress")
+            # A Try again that had reached none of its chats (see _run_turns).
+            unbegun_again = (
+                isinstance(note, dict) and _run_only(note) is not None and not _run_turns(job)
+            )
             if "runProgress" in job and (_run_record_stale(job) or not _run_turns(job)):
                 # Of no run that goes on (see _run_turns and _run_record_stale).
                 job.pop("runProgress", None)
+                recovered = True
+            if "runReport" in job and _run_report(job) is None:
+                # Not of the job's last run, or damaged: nothing to try again by.
+                job.pop("runReport", None)
                 recovered = True
             if not job.get("running"):
                 continue
@@ -27798,6 +27913,13 @@ class WebState:
                 # Some chats have had their turn: the job's next start goes on with the
                 # others (see _execute_schedule), and those get nothing again.
                 _mark_run_cut(job, "stopped")
+            elif unbegun_again and isinstance(note, dict):
+                # It did not happen: the job is as it was, with the report and the
+                # error of its last run, for the owner to try again.
+                job["running"] = False
+                job["status"] = str(note.get("was") or "error")
+                job.pop("runningSince", None)
+                job.pop("runToken", None)
             else:
                 # It had reached no chat: due again in full, if it ran at its time.
                 job["running"] = False
@@ -27944,6 +28066,7 @@ class WebState:
             previous = dict(job)
             job["enabled"] = bool(enabled)
             job["status"] = "waiting" if enabled else "paused"
+            _note_status_change(job)
             if enabled:
                 job["nextRunAt"] = _next_run_from_now(job)
             try:
@@ -28006,12 +28129,23 @@ class WebState:
                 original = copy.deepcopy(job)
                 job["running"] = False
                 job["lastError"] = None
+                # With the failure goes the report that Try again went by (see
+                # _run_report), and a Try again that has reached none of its chats yet
+                # (see _run_turns): its sender finds the job no longer marked as its
+                # run, and sends nothing. The record of a send that was cut short
+                # stays: that send still goes on with the chats it has not reached.
+                job.pop("runReport", None)
+                if _run_only(job.get("runProgress")) is not None and not _run_turns(job):
+                    job.pop("runProgress", None)
+                    job.pop("runToken", None)
+                    job.pop("runningSince", None)
                 if job.get("enabled"):
                     if not job.get("nextRunAt"):
                         job["nextRunAt"] = _next_run_from_now(job)
                     job["status"] = "waiting" if job.get("nextRunAt") else "paused"
                 else:
                     job["status"] = "paused"
+                _note_status_change(job)
                 job["updatedAt"] = _now_iso()
                 _append_history(
                     job,
@@ -32051,29 +32185,78 @@ class WebState:
                 self.save_schedules()
 
     def run_schedule_now(
-        self, schedule_id: str, account_id: str | None = None
+        self,
+        schedule_id: str,
+        account_id: str | None = None,
+        *,
+        retry: bool = False,
+        include_unsure: bool = False,
+        report_id: str | None = None,
     ) -> dict[str, Any]:
+        """Send a schedule now: to every chat of it (Send now), or, with ``retry``, to
+        the chats that got nothing from its last run (Try again, which goes by the
+        report that run left: see _run_report and _try_again_record), and with
+        ``include_unsure`` also to those that may not have got it. A Try again is
+        that last run going on: it counts as no run of its own, and a chat that got
+        the run gets nothing. One with no chat to send to is refused
+        (``schedule_nothing_missed``), never turned into a send to everyone.
+        ``report_id``: the report the asker saw (its "id"). When the job's report is
+        another one by now (a run of it, or another Try again, ended meanwhile), the
+        Try again is refused (``schedule_report_changed``): the chats it would send
+        to are not those the asker was shown."""
         with self.schedule_lock:
             job = self._find_schedule(schedule_id)
             _ensure_schedule_account(job, account_id)
             # A send that was cut short goes on with this Run now (see
-            # _execute_schedule). One that was cut after every chat had its turn has
-            # nothing left to send, only its end to write, which says what it reached.
-            ended = _cut_run(job) is not None and not _chats_left(job)
+            # _execute_schedule), also when it was asked to try again: what is left of
+            # that send is what there is to send. One that was cut after every chat
+            # had its turn has nothing left to send, only its end to write, which says
+            # what it reached.
+            cut = _cut_run(job) is not None
+            ended = cut and not _chats_left(job)
             sent_before = len(_run_tally(_run_turns(job))[2])
-            many = len(job.get("targets") or []) > 1
-            if (many or ended) and schedule_id in self.schedule_inflight:
+            again: dict[str, Any] | None = None
+            if retry and not cut and not job.get("running"):
+                shown = _run_report(job)
+                if report_id is not None and (
+                    shown is None or str(shown.get("id") or "") != report_id
+                ):
+                    raise WebError(
+                        HTTPStatus.CONFLICT,
+                        "This schedule's last send has changed since the page showed it. "
+                        "Look again before trying again.",
+                        "schedule_report_changed",
+                    )
+                again = _try_again_record(job, include_unsure)
+                if again is None:
+                    raise WebError(
+                        HTTPStatus.CONFLICT,
+                        "Nothing to send again: no chat is left that missed this "
+                        "schedule's last send.",
+                        "schedule_nothing_missed",
+                    )
+            many = (
+                len(again["only"]) if again is not None else len(job.get("targets") or [])
+            ) > 1
+            if (many or ended or again is not None) and schedule_id in self.schedule_inflight:
                 raise WebError(HTTPStatus.CONFLICT, "Schedule is already running.")
             begun: tuple[dict[str, Any], dict[str, Any]] | None = None
-            if many or ended:
+            if many or ended or again is not None:
                 # Begun (saved as running) before the request is answered: a run that
                 # cannot begin is refused now, instead of being queued and lost. And
                 # begun under this lock: no scheduler round comes between this look at
                 # the job and its run.
-                begun = self._begin_schedule_run(schedule_id, account_id)
-                if not ended:
+                if again is not None:
+                    job["runProgress"] = again
+                try:
+                    begun = self._begin_schedule_run(schedule_id, account_id)
+                except Exception:
+                    if again is not None:
+                        job.pop("runProgress", None)  # as it was: nothing is tried
+                    raise
+                if many and not ended:
                     self.schedule_inflight.add(schedule_id)
-        if begun is None or ended:
+        if begun is None or ended or not many:
             # Sent (or, for a send with no chat left, written down) while the request
             # waits.
             # A stop waits for it as for a message on its way (see close): this
@@ -32128,8 +32311,9 @@ class WebState:
                 begun=begun,
             )
         except Exception as exc:
-            # Not queued (LinePassport is stopping): the job is as it was.
-            self._unbegin_schedule_run(schedule_id, begun[0])
+            # Not queued (LinePassport is stopping): the job is as it was (a Try again
+            # leaves no record behind that would go on later by itself).
+            self._unbegin_schedule_run(schedule_id, begun[0], forget_turns=again is not None)
             with self.schedule_lock:
                 self.schedule_inflight.discard(schedule_id)
             if isinstance(exc, RuntimeError):  # the senders were shut down
@@ -32718,6 +32902,9 @@ class WebState:
             )
             note["at"] = time.time()
             job["runProgress"] = note
+            # A new run sends to its first chat: the report of the run before it is not
+            # about the job's last send any more (see _run_report).
+            report = job.pop("runReport", None) if fresh else None
             try:
                 self.save_schedules()
             except Exception:
@@ -32731,6 +32918,8 @@ class WebState:
                     job.pop("runProgress", None)
                 else:
                     job["runProgress"] = previous
+                if report is not None:
+                    job["runReport"] = report
                 return "unsaved"
             return ""
 
@@ -32841,6 +33030,61 @@ class WebState:
                 ) from exc
             return before, dict(job)
 
+    def _undo_try_again(
+        self,
+        schedule_id: str,
+        token: str,
+        before: dict[str, Any],
+        *,
+        began: bool,
+        error: str = "",
+    ) -> None:
+        """A Try again that reached none of its chats at this start and does not go
+        on: it was stopped, or a chat's turn could not be saved, before any of its
+        chats got the message, or it failed as a whole (``error``: no chat is known
+        to have got the run it goes on with, and what it sends could not be made, LINE
+        asked to sign in again at its first chat, or every send failed). It did not
+        happen: the run it goes on with stands as it stood, with its report and its
+        error to try again with. One that failed gets a history line for the try.
+
+        Nothing is written to a job that is not marked as this run any more (Clear
+        stuck jobs called it off, or another run of it has begun). The job's status
+        goes back to what the record says it was: as the Try again began, or as the
+        owner left it since (see _note_status_change). After a pause or Clear stuck
+        jobs it is so not put back to "error" over a failure that was cleared.
+
+        ``began``: the Try again has reached one of its chats, before it was cut
+        short or at this start. It is not forgotten then: it stays cut short, and goes
+        on at the scheduler's next round. (The sender says so: the record cannot, a
+        chat that LINE's sign-in refused is left in it as being sent to.)"""
+        with self.schedule_lock:
+            job = self._schedule_or_none(schedule_id)
+            if job is None or str(job.get("runToken") or "") != token:
+                return
+            record = job.get("runProgress")
+            if began:
+                _mark_run_cut(
+                    job,
+                    str(record.get("cut") or "failed") if isinstance(record, dict) else "failed",
+                )
+            else:
+                for key in _SCHEDULE_RUN_KEYS:
+                    job.pop(key, None)
+                job.update(before)
+                if isinstance(record, dict) and record.get("was"):
+                    # What it was as the Try again began, or what the owner made of it
+                    # since (see _note_status_change).
+                    job["status"] = str(record["was"])
+                job.pop("runProgress", None)
+                if error:
+                    _append_history(
+                        job, {"at": _now_iso(), "ok": False, "error": error, "again": True}
+                    )
+            try:
+                self.save_schedules()
+            except Exception:
+                pass  # kept in memory; nothing went out
+
     def _unbegin_schedule_run(
         self,
         schedule_id: str,
@@ -32916,6 +33160,27 @@ class WebState:
         When a cut run does not go on at all (its next run has come due, or it is too
         late for it): see run_due_schedules and _close_cut_run.
 
+        A run that ends with some chats left without the message keeps what came of
+        each of its chats (the job's runReport, see _run_report), and lastError says
+        it in words. Try again goes by it (run_schedule_now with ``retry``): the last
+        run goes on, as a Run now, with the chats that got nothing, from a record
+        that holds a turn for every other chat (_try_again_record). It is that run
+        going on, not a run of its own:
+        - sentCount and lastRunAt stay as they are; lastMessageId is its last message;
+        - it writes a history line of its own, with "again" and the ids of the
+          messages it sent;
+        - lastError and the report then say how the whole run stands ("Sent to 2/3
+          chats. …"), or are cleared when no chat is left without it, and the job's
+          status goes back to what it was but for the failure;
+        - stopped, killed or cleared as stuck before any of its chats got the message
+          (or may have), it did not happen: the job is as it was, and nothing of it
+          goes on later (see _run_turns and _load_schedules). Stopped after that, it
+          is ended or cut short like any run, and one that was cut short goes on by
+          itself after the next start;
+        - when it fails as a whole (no chat is known to have got the run, and this
+          try reaches nobody either), the run stands as it stood, with its report:
+          see _fail_try_again.
+
         What a stop does to a run that is partway through its chats (it never stops in
         the middle of a chat):
         - Ctrl-C ends the run: the chats it did not reach are named in its report and
@@ -32948,11 +33213,32 @@ class WebState:
 
         account_id = str(snapshot.get("accountId") or "")
         token = str(snapshot.get("runToken") or "")
-        # The turns of a run that was cut short, which this one goes on with.
+        # A Try again: the job's last run goes on with the chats that got nothing from
+        # it (see _try_again_record and run_schedule_now). Its record names them, and
+        # holds a turn for every other chat of that run.
+        only = _run_only(snapshot.get("runProgress"))
+        again = only is not None
+        # The turns of a run that was cut short, or of the run a Try again goes on
+        # with: this run goes on from them.
         earlier = _run_turns(snapshot)
-        if earlier:
+        if again:
+            earlier = [
+                chat
+                for chat in snapshot["runProgress"].get("chats") or []
+                if isinstance(chat, dict) and str(chat.get("mid") or "")
+            ]
+        if earlier or again:
             manual = bool(snapshot["runProgress"].get("manual"))
+        # Whether a Try again reached one of its own chats before this start: it goes on
+        # after it was cut short (see _run_turns).
+        own_before = again and bool(_run_turns(snapshot))
         had_turn = {str(chat.get("mid") or "") for chat in earlier}
+        # What came of each chat's turn, and why the run never came to the others: for
+        # the report it leaves when it ends with some chats left out (see _run_report).
+        turned: dict[str, dict[str, Any]] = {
+            str(chat.get("mid") or ""): dict(chat) for chat in earlier
+        }
+        unsent: dict[str, str] = {}
         # Of the whole run: the chats that got it, or part of it (reached); those whose
         # turn had begun when LinePassport stopped, which may have got it (unknown).
         reached, unknown, message_ids, failures = _run_tally(earlier)
@@ -32986,26 +33272,39 @@ class WebState:
             )
 
         def not_reached(start: int, reason: str) -> list[str]:
-            return [
-                f"{target.get('name') or target.get('mid') or ''}: not sent, {reason}"
+            left = [
+                target
                 for target in targets[start:]
                 if str(target.get("mid") or "") not in had_turn
+                and (only is None or str(target.get("mid") or "") in only)
+            ]
+            for target in left:
+                unsent[str(target.get("mid") or "")] = reason
+            return [
+                f"{target.get('name') or target.get('mid') or ''}: not sent, {reason}"
+                for target in left
             ]
 
         try:
             log_bot(
-                "schedule.run.resume" if earlier else "schedule.run.start",
+                "schedule.run.again"
+                if again
+                else "schedule.run.resume"
+                if earlier
+                else "schedule.run.start",
                 "manual" if manual else "scheduled",
                 data={"manual": manual, **({"chatsDone": len(earlier)} if earlier else {})},
             )
             targets = list(snapshot.get("targets") or []) or [
                 {"mid": str(snapshot.get("to") or ""), "name": str(snapshot.get("targetName") or "")}
             ]
-            # The chats still to go: all of them, but for a run that goes on.
+            # The chats still to go: all of them, but for a run that goes on (and, for
+            # a Try again, only those it is for).
             queue = [
                 (index, target)
                 for index, target in enumerate(targets)
                 if str(target.get("mid") or "") not in had_turn
+                and (only is None or str(target.get("mid") or "") in only)
             ]
             try:
                 owner = self.web_auth.user_for_account(account_id)
@@ -33048,7 +33347,11 @@ class WebState:
                 mid = str(target.get("mid") or "")
                 # Saved before anything goes to the chat (see _begin_chat_turn).
                 refused = self._begin_chat_turn(
-                    schedule_id, token, target, manual=manual, fresh=turns == 1 and not earlier
+                    schedule_id,
+                    token,
+                    target,
+                    manual=manual,
+                    fresh=turns == 1 and not (earlier or again),
                 )
                 if refused:
                     disowned = refused == "gone"
@@ -33096,6 +33399,11 @@ class WebState:
                         break
                     failures.append(f"{label}: {_safe_log_detail(exc, 300)}")
                     failed_here.append(failures[-1])
+                    turned[mid] = {
+                        "name": str(target.get("name") or ""),
+                        "state": "failed",
+                        "error": failures[-1][len(label) + 2 :],
+                    }
                     self._end_chat_turn(
                         schedule_id,
                         token,
@@ -33107,6 +33415,11 @@ class WebState:
                     continue
                 reached += 1
                 reached_here += 1
+                turned[mid] = {
+                    "name": str(target.get("name") or ""),
+                    "state": "part" if part_error else "sent",
+                    "error": part_error,
+                }
                 if part_error:
                     failures.append(f"{label}: only part of it went out ({part_error})")
                 self._end_chat_turn(
@@ -33129,7 +33442,13 @@ class WebState:
                 # The same for the rest of a run that goes on, at its first try.
                 or (retry_rest and failed_here and not reached_here)
             ):
-                raise RuntimeError((failed_here or failures)[0].split(": ", 1)[-1])
+                # (A Try again whose chats an edit took off the schedule while it waited
+                # for a sender has nobody to send to, and no failure to name.)
+                raise RuntimeError(
+                    (failed_here or failures or ["no chat is left to send to"])[0].split(
+                        ": ", 1
+                    )[-1]
+                )
         except Exception as exc:
             auth_failure = isinstance(exc, LineAuthError) or self.account_store.requires_reauth(
                 str(snapshot.get("accountId") or "")
@@ -33152,59 +33471,77 @@ class WebState:
             except Exception:
                 _print_exc_quietly()
             retry = False
-            with self.schedule_lock:
-                job = self._find_schedule(schedule_id)
-                job["running"] = False
-                job.pop("runningSince", None)
-                job.pop("runToken", None)
-                job["lastError"] = error_message
-                retry = not manual and not auth_failure and not job.get("retrying")
-                # A run that failed as a whole forgets its turns: no chat got it, so its
-                # next run sends to every chat. The rest of a run that went on, which
-                # failed at its first try (or cannot go on before the account is
-                # connected again), keeps the turns it began with: the chats that got
-                # it, or may have, still get nothing at its next try.
-                turns_kept = [
-                    dict(chat)
-                    for chat in (earlier if retry or auth_failure else [])
-                    if chat.get("state") != "failed"
-                ]
-                record = job.get("runProgress")
-                if turns_kept and isinstance(record, dict):
-                    record["chats"] = turns_kept
-                    record["cut"] = "failed"
-                else:
-                    job.pop("runProgress", None)
-                if retry:
-                    # Network blips are common: try once more in 5 minutes. The retry is
-                    # for the time the run was for, moved on by its pause (see
-                    # _run_own_time), also once a sign-in failure or a Run now ends it.
-                    origin = _run_own_time(job, time.time())
-                    job["retrying"] = True
-                    job["status"] = "retrying"
-                    job["nextRunAt"] = time.time() + SCHEDULE_RETRY_DELAY_SECONDS
-                    job["retryFrom"] = [
-                        None if origin is None else origin + SCHEDULE_RETRY_DELAY_SECONDS,
-                        job["nextRunAt"],
-                    ]
-                    _append_history(
-                        job, {"at": _now_iso(), "ok": False, "error": error_message, "retry": True}
-                    )
-                else:
-                    job.pop("retrying", None)
-                    job["status"] = "login required" if auth_failure else "error"
-                    _append_history(job, {"at": _now_iso(), "ok": False, "error": error_message})
-                    if not manual and not auth_failure:
-                        _advance_after_error(job)
-                try:
-                    self.save_schedules()
-                except Exception:
-                    pass  # kept in memory; the scheduler saves it at a round that can
-                failed_job = dict(job)
-            if not retry and not manual:
-                self._notify_schedule_failure(
-                    str(snapshot.get("accountId") or ""), failed_job, error_message
+            if again:
+                # It reached none of its chats at this start: the run it goes on with
+                # stands as it stood, with its report (see _undo_try_again).
+                self._undo_try_again(
+                    schedule_id,
+                    token,
+                    before,
+                    began=own_before or bool(reached_here),
+                    error=error_message,
                 )
+            else:
+                with self.schedule_lock:
+                    job = self._find_schedule(schedule_id)
+                    job["running"] = False
+                    job.pop("runningSince", None)
+                    job.pop("runToken", None)
+                    job["lastError"] = error_message
+                    retry = not manual and not auth_failure and not job.get("retrying")
+                    # A run that failed as a whole forgets its turns: no chat got it, so
+                    # its next run sends to every chat. The rest of a run that went on,
+                    # which failed at its first try (or cannot go on before the account
+                    # is connected again), keeps the turns it began with: the chats that
+                    # got it, or may have, still get nothing at its next try.
+                    turns_kept = [
+                        dict(chat)
+                        for chat in (earlier if retry or auth_failure else [])
+                        if chat.get("state") != "failed"
+                    ]
+                    record = job.get("runProgress")
+                    if turns_kept and isinstance(record, dict):
+                        record["chats"] = turns_kept
+                        record["cut"] = "failed"
+                    else:
+                        job.pop("runProgress", None)
+                    # The report of the run before is not about the job's last send any
+                    # more: Try again after this failure sends to every chat.
+                    job.pop("runReport", None)
+                    if retry:
+                        # Network blips are common: try once more in 5 minutes. The retry
+                        # is for the time the run was for, moved on by its pause (see
+                        # _run_own_time), also once a sign-in failure or a Run now ends
+                        # it.
+                        origin = _run_own_time(job, time.time())
+                        job["retrying"] = True
+                        job["status"] = "retrying"
+                        job["nextRunAt"] = time.time() + SCHEDULE_RETRY_DELAY_SECONDS
+                        job["retryFrom"] = [
+                            None if origin is None else origin + SCHEDULE_RETRY_DELAY_SECONDS,
+                            job["nextRunAt"],
+                        ]
+                        _append_history(
+                            job,
+                            {"at": _now_iso(), "ok": False, "error": error_message, "retry": True},
+                        )
+                    else:
+                        job.pop("retrying", None)
+                        job["status"] = "login required" if auth_failure else "error"
+                        _append_history(
+                            job, {"at": _now_iso(), "ok": False, "error": error_message}
+                        )
+                        if not manual and not auth_failure:
+                            _advance_after_error(job)
+                    try:
+                        self.save_schedules()
+                    except Exception:
+                        pass  # kept in memory; the scheduler saves it at a round that can
+                    failed_job = dict(job)
+                if not retry and not manual:
+                    self._notify_schedule_failure(
+                        str(snapshot.get("accountId") or ""), failed_job, error_message
+                    )
             if isinstance(exc, WebError):
                 raise
             if auth_failure:
@@ -33219,6 +33556,23 @@ class WebState:
             # was removed, or another run of it has begun): nothing more goes out, and
             # this run writes nothing to it.
             return {"ok": False, "skipped": True, "schedule": None, "messageIds": message_ids}
+        if again and not (own_before or reached_here) and (stopped or unsaved):
+            # A Try again that was stopped, or could not save a chat's turn, before any
+            # of its chats got the message did not happen: the job is as it was, with
+            # the report of its last run, and nothing of it goes on later. (One that
+            # reached a chat is ended, or cut short, like any run.)
+            self._undo_try_again(schedule_id, token, before, began=False)
+            if unsaved:
+                raise WebError(
+                    HTTPStatus.SERVICE_UNAVAILABLE,
+                    "Not sent: the schedules cannot be saved right now. Try again in a moment.",
+                    "schedules_unsaved",
+                )
+            raise WebError(
+                HTTPStatus.SERVICE_UNAVAILABLE,
+                "Not sent: LinePassport is stopping. Try again once it runs again.",
+                "server_stopping",
+            )
         if paused or (unsaved and (reached or unknown)):
             # Cut short after it reached some chats: it goes on with the others, after
             # the next start (the system stopped LinePassport: the job stays as it is,
@@ -33264,11 +33618,25 @@ class WebState:
         # at the scheduler's next round that can.
         message_id = message_ids[-1] if message_ids else None
         sent_at = _now_iso()
-        # A run that went on after it was cut short says so in its history line.
-        went_on: dict[str, Any] = {"resumed": True} if earlier else {}
+        # A run that went on after it was cut short says so in its history line, and so
+        # does a Try again (one that was cut short itself says both).
+        went_on: dict[str, Any] = {"resumed": True} if earlier and not again else {}
+        if again:
+            went_on = {"again": True}
+            if snapshot["runProgress"].get("cut"):
+                went_on["resumed"] = True
+        # The job's chats that the run is for: all of them, but for a Try again (a chat
+        # that an edit added since the run it goes on with is no part of that run).
+        run_targets = [
+            target
+            for target in targets
+            if only is None
+            or str(target.get("mid") or "") in only
+            or str(target.get("mid") or "") in had_turn
+        ]
         # Every chat of the run: those it is for now, and any that had their turn
         # before an edit took them off it.
-        chats = len(had_turn | {str(target.get("mid") or "") for target in targets})
+        chats = len(had_turn | {str(target.get("mid") or "") for target in run_targets})
         with self.schedule_lock:
             try:
                 found: dict[str, Any] | None = self._find_schedule(schedule_id)
@@ -33283,10 +33651,16 @@ class WebState:
                 job["running"] = False
                 job.pop("runningSince", None)
                 job.pop("runToken", None)
-                job.pop("runProgress", None)
-                job["sentCount"] = int(job.get("sentCount") or 0) + 1
-                job["lastRunAt"] = sent_at
-                job["lastMessageId"] = message_id
+                record = job.pop("runProgress", None)
+                if not again:
+                    job["sentCount"] = int(job.get("sentCount") or 0) + 1
+                    job["lastRunAt"] = sent_at
+                    job["lastMessageId"] = message_id
+                elif message_ids:
+                    # A Try again is the job's last run going on, not a run of its own:
+                    # that run was counted, and its time stands (a once-a-day send is
+                    # held by it to once in each window, see _due_run_deferred).
+                    job["lastMessageId"] = message_id
                 job.pop("retrying", None)
                 if failures:
                     # Some chats got it: never resend to those; report the rest (the
@@ -33308,12 +33682,31 @@ class WebState:
                     _append_history(
                         job, {"at": sent_at, "ok": True, "messageIds": message_ids, **went_on}
                     )
-                if not manual:
+                if again:
+                    # Back to what it was but for the failure of the run it went on with:
+                    # its record says what, and a status the owner set since it began
+                    # (a pause, an edit, Clear stuck jobs) is noted there, so that one
+                    # stands (see _note_status_change).
+                    then = record.get("status") if isinstance(record, dict) else ""
+                    job["status"] = str(then or "") or (
+                        "waiting" if job.get("enabled") else "manual"
+                    )
+                elif not manual:
                     _advance_after_success(job)
                 else:
                     job["status"] = "waiting" if job.get("enabled") else "manual"
                 if failures:
+                    # What Try again goes by: what came of every chat of the run.
+                    job["runReport"] = {
+                        "id": uuid.uuid4().hex[:12],
+                        "at": sent_at,
+                        "status": job["status"],
+                        "sentCount": job.get("sentCount") or 0,
+                        "chats": _run_report_chats(run_targets, turned, unsent),
+                    }
                     job["status"] = "error"
+                else:
+                    job.pop("runReport", None)
                 try:
                     self.save_schedules()
                 except Exception:
@@ -34124,7 +34517,17 @@ class OkLineWebHandler(BaseHTTPRequestHandler):
             body = self._read_json()
             account_id = _required_account_id(str(body.get("accountId") or ""))
             self._require_account_access(account_id)
-            return self.state.run_schedule_now(str(body.get("id") or ""), account_id)
+            # "retry": Try again, to the chats that got nothing from its last send only;
+            # "unsure": also to those that may not have got it. A value that is not
+            # plainly true or false is read as the one that sends to fewer chats.
+            # "report": the "id" of the report the page showed (see run_schedule_now).
+            return self.state.run_schedule_now(
+                str(body.get("id") or ""),
+                account_id,
+                retry=bool(body.get("retry")),
+                include_unsure=body.get("unsure") is True,
+                report_id=None if body.get("report") is None else str(body.get("report")),
+            )
         if method == "GET" and path == "/api/schedules/settings":
             self._require_permission("read")
             return self.state.schedule_settings_payload(
@@ -35532,6 +35935,13 @@ def _schedule_from_body(
     else:
         job["nextRunAt"] = _next_run_from_now(job)
     job["status"] = "waiting" if job["enabled"] and job["nextRunAt"] else "paused"
+    _note_status_change(job)
+    if existing is not None and "runReport" in job and (
+        _what_is_sent(existing) != _what_is_sent(job)
+    ):
+        # The report of its last run is about other chats, or another message, now:
+        # Try again no longer goes by it (see _run_report).
+        job.pop("runReport", None)
     if existing is not None and existing.get("running"):
         # A run of it is sending, or waits for a free sender (a Run now): it stays
         # marked as running until that run ends (no other run starts beside it), and a
@@ -35772,6 +36182,13 @@ _SCHEDULE_SIGN_IN_ERROR = "LINE session expired or was revoked. Connect the acco
 # on reached nobody at its first try and waits for its second ("failed"). The job's
 # next start then goes on with that run, to the chats that have had no turn, so no
 # chat gets one run twice. See _run_turns, _cut_run and WebState._execute_schedule.
+#
+# A Try again starts with such a record too (see _try_again_record): "retry": true,
+# "only" (the chats it sends to), "status" and "was" (what the job's status goes back
+# to: once every chat has the message, and when the Try again reaches nobody), and a
+# turn for every other chat of the run it goes on with, as that run's report has it.
+# It counts as a run to go on with only once one of its own chats got the message or
+# may have (see _run_turns).
 # How a report names a chat whose turn had begun when LinePassport stopped.
 _RUN_TURN_UNKNOWN = "may not have got it, LinePassport stopped while it was being sent"
 
@@ -35791,13 +36208,27 @@ def _run_turns(job: Mapping[str, Any]) -> list[dict[str, Any]]:
     """The chats that have had their turn in the job's run (its runProgress), in that
     order, once one of them got the message or may have. A record that names only
     chats whose send failed counts for nothing: that run reached nobody, so it is due
-    again in full, as a run was before these records were kept."""
+    again in full, as a run was before these records were kept.
+
+    The record of a Try again (see _try_again_record) starts with the turns of the run
+    it goes on with. It counts once one of the chats the Try again is for got the
+    message or may have: before that the Try again reached nobody, and did not
+    happen."""
     note = job.get("runProgress")
     chats = note.get("chats") if isinstance(note, dict) else None
     if not isinstance(chats, list):
         return []
     turns = [chat for chat in chats if isinstance(chat, dict) and str(chat.get("mid") or "")]
-    return turns if any(chat.get("state") != "failed" for chat in turns) else []
+    only = _run_only(note)
+    return (
+        turns
+        if any(
+            chat.get("state") != "failed"
+            for chat in turns
+            if only is None or str(chat.get("mid") or "") in only
+        )
+        else []
+    )
 
 
 def _cut_run(job: Mapping[str, Any]) -> dict[str, Any] | None:
@@ -35809,11 +36240,25 @@ def _cut_run(job: Mapping[str, Any]) -> dict[str, Any] | None:
     return note if isinstance(note, dict) else None
 
 
+def _run_only(note: Any) -> set[str] | None:
+    """The chats a Try again is for (see _try_again_record), or None for any other run:
+    it sends to no chat but these."""
+    if not isinstance(note, dict) or not note.get("retry"):
+        return None
+    only = note.get("only")
+    return {str(mid) for mid in only} if isinstance(only, list) else set()
+
+
 def _chats_left(job: Mapping[str, Any]) -> int:
-    """How many of the job's chats have had no turn in its run that was cut short."""
+    """How many of the job's chats have had no turn in its run that was cut short (of
+    those a Try again is for, when that is what was cut short)."""
     had_turn = {str(chat.get("mid") or "") for chat in _run_turns(job)}
+    only = _run_only(job.get("runProgress"))
     return sum(
-        1 for target in _job_targets(job) if str(target.get("mid") or "") not in had_turn
+        1
+        for target in _job_targets(job)
+        if str(target.get("mid") or "") not in had_turn
+        and (only is None or str(target.get("mid") or "") in only)
     )
 
 
@@ -35821,7 +36266,8 @@ def _run_tally(turns: list[dict[str, Any]]) -> tuple[int, int, list[Any], list[s
     """What came of the turns of a run (see _run_turns): how many chats got the message
     or part of it, how many may have (LinePassport stopped while theirs was on its
     way), the ids of the messages that went out, and the report's lines for the chats
-    that did not get all of it."""
+    that did not get all of it. (A chat that a Try again leaves as "unsent", see
+    _try_again_record, got nothing and is named with why.)"""
     reached = unknown = 0
     message_ids: list[Any] = []
     failures: list[str] = []
@@ -35838,10 +36284,182 @@ def _run_tally(turns: list[dict[str, Any]]) -> tuple[int, int, list[Any], list[s
                 )
         elif state == "failed":
             failures.append(f"{label}: {chat.get('error') or ''}")
+        elif state == "unsent":
+            failures.append(f"{label}: not sent, {chat.get('error') or ''}")
         else:
             unknown += 1
             failures.append(f"{label}: {_RUN_TURN_UNKNOWN}")
     return reached, unknown, message_ids, failures
+
+
+# -- the report of a job's last run (the job's "runReport") ---------------------------
+# A run that ends with some chats left without the message keeps what came of each of
+# its chats in its job, saved with the schedules:
+#
+#   "runReport": {
+#     "id": "5f0c2a9e41b7",           # this report (a Try again names the one it saw)
+#     "at": "2026-11-25T09:00:41",    # when the run ended (its history line's time)
+#     "sentCount": 13,                # the job's sentCount with that run counted
+#     "status": "completed",          # the job's status but for the failure
+#     "chats": [                      # every chat of the run, in the job's order
+#       {"mid": "u…", "name": "Ann", "state": "sent"},
+#       {"mid": "u…", "name": "Bob", "state": "failed", "error": "blocked"},
+#       {"mid": "c…", "name": "Shop group", "state": "unsent",
+#        "error": "LINE asked to sign in again"},
+#       {"mid": "u…", "name": "Dan", "state": "sending"}
+#     ]
+#   }
+#
+# The states are those of a run's record (see above: "sending" is a chat that may not
+# have got it), and "unsent" for a chat the run never came to ("error" says why). The
+# job's lastError says the same in words. It is what Try again goes by: it sends to the
+# chats that got nothing ("failed", "unsent"; "sending" only when the owner says so),
+# and never to one that got it, or part of it (see _try_again_record). The report is
+# dropped when it is no longer about the job's last send: a run of it sends to a chat
+# or fails as a whole, an edit changes its chats or what it sends, Clear stuck jobs
+# clears its failure, or its account is removed. A Try again that leaves no chat
+# without the message drops it as well, and one that leaves some writes it anew. A
+# report that is not of the job's last run counts for nothing, and is dropped at the
+# next start (see _run_report: "sentCount").
+
+
+def _run_report(job: Mapping[str, Any]) -> dict[str, Any] | None:
+    """The report of the job's last run (its runReport), or None when it has none that
+    can be read, or one of another run than its last: the report notes the job's
+    sentCount as it was written, and the job has counted a run since. A run drops the
+    report as it sends to its first chat, so that is so only after a version without
+    these reports ran the job (LinePassport was put back to an earlier version for a
+    while): Try again must not go by such a report, whose chats are those of an
+    older send."""
+    report = job.get("runReport")
+    chats = report.get("chats") if isinstance(report, dict) else None
+    if not isinstance(report, dict) or not isinstance(chats, list):
+        return None
+    if not all(isinstance(chat, dict) and str(chat.get("mid") or "") for chat in chats):
+        return None
+    try:
+        if int(report["sentCount"] or 0) != int(job.get("sentCount") or 0):
+            return None
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+    return report
+
+
+def _run_report_chats(
+    targets: list[dict[str, Any]],
+    turned: Mapping[str, Mapping[str, Any]],
+    unsent: Mapping[str, str],
+) -> list[dict[str, Any]]:
+    """Every chat of a run for its report: the job's chats in their order, each with
+    what came of its turn (``turned``, by mid) or as "unsent" with why the run never
+    came to it (``unsent``), and then any chat that had its turn before an edit took it
+    off the job."""
+    chats: list[dict[str, Any]] = []
+    listed: set[str] = set()
+    for target in targets:
+        mid = str(target.get("mid") or "")
+        listed.add(mid)
+        chat: dict[str, Any] = {"mid": mid, "name": str(target.get("name") or "")}
+        if mid in turned:
+            chat["state"] = str(turned[mid].get("state") or "sending")
+            if turned[mid].get("error"):
+                chat["error"] = str(turned[mid]["error"])
+        else:
+            chat["state"] = "unsent"
+            chat["error"] = str(unsent.get(mid) or "")
+        chats.append(chat)
+    for mid, turn in turned.items():
+        if mid not in listed:
+            chat = {
+                "mid": mid,
+                "name": str(turn.get("name") or ""),
+                "state": str(turn.get("state") or "sending"),
+            }
+            if turn.get("error"):
+                chat["error"] = str(turn["error"])
+            chats.append(chat)
+    return chats
+
+
+def _try_again_record(job: Mapping[str, Any], include_unsure: bool) -> dict[str, Any] | None:
+    """The record a Try again starts with (a job's runProgress, see above), made from
+    the report of the job's last run: the chats that are not sent to again have had
+    their turn in it, as the report has them, and "only" names the chats it sends to,
+    those that got nothing ("failed", "unsent"), and with ``include_unsure`` those
+    that may not have got it ("sending"). None when the job has no report, or no such
+    chat among its chats.
+
+    Such a run is the last one going on, not a run of its own: it leaves sentCount and
+    lastRunAt as they are (see WebState._execute_schedule). "status" is what the job's
+    status goes back to once no chat is left without the message, and "was" its
+    status as the Try again begins: what it goes back to when the Try again reaches
+    none of its chats (it then did not happen, see _run_turns)."""
+    report = _run_report(job)
+    if report is None:
+        return None
+    targets = {str(target.get("mid") or "") for target in _job_targets(job)}
+    again: list[str] = []
+    kept: list[dict[str, Any]] = []
+    for chat in report["chats"]:
+        mid = str(chat.get("mid") or "")
+        state = str(chat.get("state") or "sending")
+        if mid in targets and (
+            state in ("failed", "unsent") or (include_unsure and state == "sending")
+        ):
+            again.append(mid)
+            continue
+        turn: dict[str, Any] = {"mid": mid, "name": str(chat.get("name") or ""), "state": state}
+        if chat.get("error"):
+            turn["error"] = str(chat["error"])
+        kept.append(turn)
+    if not again:
+        return None
+    was = str(job.get("status") or "")
+    # The failure, or the sign-in that cut the run short, is what the status says now:
+    # without it, it is what the run left (a change since then, a pause say, stands).
+    status = report.get("status") if was in ("error", "login required") else was
+    return {
+        "manual": True,
+        "retry": True,
+        "startedAt": _now_iso(),
+        "sentCount": job.get("sentCount") or 0,
+        "at": time.time(),
+        "status": str(status or ""),
+        "was": was,
+        "only": again,
+        "chats": kept,
+    }
+
+
+def _note_status_change(job: dict[str, Any]) -> None:
+    """The owner changed the job's status (a pause, an edit, Clear stuck jobs) while a
+    Try again of it is going on, or waits to go on after it was cut short: that is
+    the status the Try again puts back when it ends, or when it reaches nobody (see
+    _try_again_record), not the one it noted as it began. The record is replaced by a
+    changed copy, so a caller that takes its change back restores the record too."""
+    note = job.get("runProgress")
+    if isinstance(note, dict) and _run_only(note) is not None:
+        status = str(job.get("status") or "")
+        job["runProgress"] = {**note, "status": status, "was": status}
+
+
+def _what_is_sent(job: Mapping[str, Any]) -> tuple[Any, ...]:
+    """What a job sends, and to which chats: an edit that changes this leaves the
+    report of its last run about another send (see _schedule_from_body)."""
+    return (
+        [str(target.get("mid") or "") for target in _job_targets(job)],
+        str(job.get("contentSource") or "text"),
+        str(job.get("text") or ""),
+        list(job.get("patternTexts") or []),
+        str(job.get("imageSource") or ""),
+        str(job.get("imageData") or ""),
+        bool(job.get("attachImage")),
+        str(job.get("apiUrl") or ""),
+        str(job.get("apiMethod") or "GET"),
+        str(job.get("apiBody") or ""),
+        str(job.get("aiPrompt") or ""),
+        bool(job.get("encrypt")),
+    )
 
 
 def _mark_run_cut(job: dict[str, Any], why: str) -> None:
@@ -35937,6 +36555,11 @@ def _close_cut_run(job: dict[str, Any], note: Mapping[str, Any]) -> None:
         if str(target.get("mid") or "") not in had_turn
     )
     total = len(had_turn | {str(target.get("mid") or "") for target in targets})
+    report_chats = _run_report_chats(
+        targets,
+        {str(chat.get("mid") or ""): chat for chat in turns},
+        {str(target.get("mid") or ""): why for target in targets},
+    )
     cut_at = _cut_run_time(note)
     ended = (
         _now_iso()
@@ -35955,9 +36578,18 @@ def _close_cut_run(job: dict[str, Any], note: Mapping[str, Any]) -> None:
         report = f"Sent to {reached}/{total} chats. " + "; ".join(failures)
         entry["error"] = report
         job["lastError"] = report
+        # What Try again goes by (see _try_again_record).
+        job["runReport"] = {
+            "id": uuid.uuid4().hex[:12],
+            "at": ended,
+            "sentCount": sent_count,
+            "status": "waiting" if job.get("enabled") else "paused",
+            "chats": report_chats,
+        }
         job["status"] = "error"
     else:
         job["lastError"] = None
+        job.pop("runReport", None)
     _append_history(job, entry)
 
 

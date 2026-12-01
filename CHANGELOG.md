@@ -597,6 +597,45 @@ All notable changes to OkLine are documented here. The format follows
   back to that version does the same to a send this version was in the middle
   of. So check that no send is going out, and none waits to go on, before
   updating or going back.
+- **Try again sent to the chats that had got it.** When a send to several
+  chats left some of them out ("Sent to 2/3 chats. …"), the banner's Try
+  again sent to every chat, so those that had got it got it twice. A send
+  that ends that way now keeps what came of each chat with the schedule
+  (`runReport`), and the button reads "Send to the N that missed it": it
+  sends only to the chats that got nothing (their send failed, LINE asked to
+  sign in again before their turn, or LinePassport was stopped), after a
+  dialog that names them. A chat that may not have got it (LinePassport was
+  killed while its message was on its way) is sent to only when its box in
+  that dialog is ticked, and one that got the text without its picture is
+  never sent to again; when no other chat is left the banner has no such
+  button. It is the same send going on, not a new run: the sent count, the
+  time of the last run and the next run stay as they are, it gets a history
+  line of its own (marked as sent again, with the messages it sent), and the
+  banner then says how the whole send stands, or goes away when every chat
+  has the message. Stopped or killed before any of its chats got the
+  message, it did not happen (Clear stuck jobs in that time calls it off and
+  clears the failure); cut short after that, it goes on by itself after the
+  next start. Send now, in the schedule's menu, still sends to every chat,
+  and after a send that left chats out it now asks first, with how many
+  chats got that send and get it again. After LINE asked
+  to sign in again, the banner offers the button once the account is
+  connected again (before, it kept asking to reconnect until the schedule's
+  next run). What came of each chat is dropped when it is no longer about
+  the schedule's last send: its next run sends to a chat, a run fails for
+  every chat, its chats or its message are edited, Clear stuck jobs, or the
+  account's removal; Try again is then a send to every chat, as it is for a
+  failure recorded before this version. It is dropped as well at a start
+  after an earlier version sent the schedule meanwhile (it would be of an
+  older send), and a chat taken off the schedule since the send is not
+  tried again. `POST /api/schedules/run-now` takes
+  `retry: true`, `unsure: true` for the chats that may not have got it, and
+  `report`, the id of the report the page showed. With no chat left to send
+  to it answers 409 with the new code `schedule_nothing_missed`, and never
+  sends to everyone instead; when the schedule's report is another one by
+  now (the send was tried again in another tab, or its next run ended
+  meanwhile) it answers 409 with `schedule_report_changed` and sends
+  nothing, and the page shows the schedule as it stands (both codes have
+  Thai and English text).
 - **A scheduled send waiting its turn ignored changes made meanwhile.**
   LinePassport sends at most four schedules at a time (scheduled sends, and
   Run nows to several chats), across all workspaces; one that comes due

@@ -192,6 +192,64 @@ a send twice.
 > Check that no send is going out, and none
 > waits to go on, before you update or go back.
 
+## Try again after a send that left chats out
+
+A send to several chats can end with some of them left without the message: a
+chat's send failed, LINE asked to sign in again partway, or LinePassport was
+stopped. The schedule then shows a red banner ("Sent to 2/3 chats. …"), and
+keeps what came of each chat. The banner's button goes by that:
+
+- **Send to the N that missed it** sends only to the chats that got nothing. A
+  dialog names them first. The chats that got the send get nothing again.
+- A chat that **may not have got it** (LinePassport was killed while its message
+  was on its way) is sent to only if you tick its box in that dialog. If its
+  message did arrive the first time, it gets it twice: that is yours to decide.
+- A chat that got **part of it** (the text, and not its picture) is never sent to
+  by this button: it would get the text again. When no other chat is left, the
+  banner has no such button.
+- After LINE asked to sign in again, the banner asks you to reconnect the
+  account first; once it is connected, the button is there for the chats the
+  send did not reach.
+
+**Send now**, in the schedule's menu, is still a send to every chat. After a
+send that left chats out, it asks first and says how many chats got that send
+and get it again.
+
+Sending to the chats that missed it is the same send going on, not a new run:
+
+- the schedule's sent count, the time of its last run and its next run stay as
+  they are (so a once-a-day send still goes out at its next start);
+- it gets a history line of its own, marked "sent again to the chats that missed
+  it", with the messages it sent;
+- the banner then says how the whole send stands, or goes away when every chat
+  has the message, and the schedule's status goes back to what the send left
+  (On, Done, Paused);
+- what it sends is made again, as for a send that goes on after a restart
+  (another message pattern may be drawn, an AI image is generated again), and
+  the pause of 30 to 90 seconds between chats applies. One chat is sent to
+  while you wait; several are sent to in the background.
+
+When it is stopped or killed before any of its chats got the message, it did
+not happen: the schedule is as it was, and the button is there again. **Clear
+stuck jobs** in that time calls it off, and clears the failure as it always
+does (the banner and its button go). Cut short after one of its chats got the
+message, it goes on by itself after the next start, like any send. When it
+fails for every chat it tried, the banner names them again. A chat taken off
+the schedule since the send is not tried again. When the send was tried again
+in another tab meanwhile, or
+the schedule's next run ended while the dialog was open, nothing is sent: the
+page says that the send has changed and shows it as it stands now.
+
+What came of each chat is forgotten when it is no longer about the schedule's
+last send: its next run sends to its first chat, a run fails for every chat,
+you change its chats or its message (a new name or time keeps it), you press
+**Clear stuck jobs**, or its account is removed. The button is then the plain
+**Try again**, a send to every chat (it asks first when the banner says some
+chats got the send). The same goes for a failure from before this version,
+which has no such record, and after going back to an earlier version for a
+while: once that version has sent the schedule again, what this one kept is of
+an older send, and is dropped at the next start.
+
 ## AI for auto reply
 
 Auto reply answers customers with an AI service the shop owner picks in
