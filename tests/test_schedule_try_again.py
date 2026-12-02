@@ -1257,6 +1257,77 @@ def test_clear_stuck_jobs_then_a_stop_leaves_no_failure_behind(ctx, monkeypatch,
     assert _saved(state, job["id"]) == after
 
 
+@pytest.mark.parametrize(
+    "what", ["a Try again", "a Send now", "a Send now that has come to no chat yet"]
+)
+def test_clear_stuck_jobs_then_a_kill_leaves_no_run_marked_on_the_job(
+    ctx, restart, monkeypatch, what
+):
+    # The owner clears stuck jobs while the first message of a Try again (or of a Send
+    # now) is on its way. That send fails, and LinePassport is killed in the pause
+    # before the next chat. Or they clear them as a Send now makes its message, and
+    # LinePassport is killed right then. The run reached nobody, so the next start has
+    # nothing to go on with, and the job says nothing of a run any more, in the store
+    # either: it is not marked as running, and keeps no token of a run that no sender
+    # holds.
+    state, owner, api = ctx
+    again_run = what == "a Try again"
+    early = what == "a Send now that has come to no chat yet"
+    if again_run:
+        job = _sent_with_one_blocked(state, api, blocked=(_B, _C), mode="repeat",
+                                     intervalMinutes=60, exactTime=True)
+    else:
+        job = _job(state, targets=_THREE, mode="repeat", intervalMinutes=60, exactTime=True)
+    got_before = _sent_to(api)
+    original = api.send_text
+    making = webapp_module._resolve_job_contents
+    tried = []
+
+    def send(to, text):
+        if not tried:
+            state.clear_stuck_schedules("acct", owner)
+        tried.append(to)
+        raise RuntimeError("blocked")
+
+    def cleared_and_killed():
+        state.clear_stuck_schedules("acct", owner)
+        _kill()
+
+    if early:
+        _while_its_message_is_made(monkeypatch, cleared_and_killed)
+    else:
+        api.send_text = send
+        _in_a_senders_pause(state, monkeypatch, _kill)
+    assert state.run_schedule_now(job["id"], "acct", retry=again_run)["queued"] is True
+    assert _wait_until(lambda: not state.schedule_inflight)
+    left = _saved(state, job["id"])
+    assert tried == ([] if early else [_B if again_run else _A])
+    assert left["running"] is False and left["runToken"] and left["lastError"] is None
+    if early:
+        assert "runProgress" not in left
+    else:
+        assert _turns(left)[-1] == ("Bob" if again_run else "Ann", "failed")
+    monkeypatch.setattr(webapp_module, "_resolve_job_contents", making)
+    api.send_text = original
+    api.fail_for = set()
+    again = restart(api)
+    back, stored = dict(again._find_schedule(job["id"])), _saved(again, job["id"])
+    assert back.pop("ownerId") == stored.pop("ownerId")  # (written at each start)
+    assert back == stored
+    assert not back["running"] and "runToken" not in back and "runningSince" not in back
+    assert "runProgress" not in back and "runReport" not in back
+    assert back["status"] == "waiting" and back["lastError"] is None
+    if again_run:
+        _round(again)  # (the schedule's next run is not due yet: nothing goes on by itself)
+    assert _sent_to(api) == got_before == ([_A] if again_run else [])
+    # Its next run is a run of its own, to every chat.
+    assert again._execute_schedule(job["id"], manual=False)["ok"] is True
+    done = again._find_schedule(job["id"])
+    assert _sent_to(api) == [*got_before, _A, _B, _C]
+    assert done["sentCount"] == (2 if again_run else 1) and done["lastError"] is None
+    assert not done["running"] and "runToken" not in done and "runProgress" not in done
+
+
 def test_a_try_again_that_fails_after_clear_stuck_jobs_is_not_marked_failed(ctx, restart):
     # No chat is known to have got the send, and the owner tries again for both. While
     # Ann's message is on its way the failure is cleared, and then both sends fail. The

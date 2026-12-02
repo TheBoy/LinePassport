@@ -27906,6 +27906,12 @@ class WebState:
                 job.pop("runReport", None)
                 recovered = True
             if not job.get("running"):
+                if "runToken" in job or "runningSince" in job:
+                    # Clear stuck jobs un-marked it while its sender went on, and that
+                    # sender never ended the run: no sender holds its token now.
+                    job.pop("runToken", None)
+                    job.pop("runningSince", None)
+                    recovered = True
                 continue
             # The process that ran it ended without ending the run: it was killed or
             # crashed, or the system stopped it between two chats (see serve).
