@@ -422,6 +422,12 @@ All notable changes to OkLine are documented here. The format follows
   local and private addresses are refused.
 
 ### Fixed
+- **A send that LINE refused for its Letter Sealing key said only "Something
+  went wrong".** When a chat needs Letter Sealing and LINE no longer takes the
+  key the account signed in with (code 83, for instance after LINE was set up
+  again on the phone), the session still works, so nothing warned about it.
+  The page now says why the message was not sent and to reconnect the account
+  with a QR code; the log has one line instead of a traceback.
 - **A God answer to a staff member's question was lost.** Answering it on the
   God page's "Unanswered" tab saved the answer under the staff member, where
   no shop's AI looked. It now joins the shop info of the staff member's team

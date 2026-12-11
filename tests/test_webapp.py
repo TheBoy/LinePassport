@@ -7097,3 +7097,62 @@ def test_an_account_added_again_as_its_removal_ends_keeps_its_sign_in(
     finally:
         old.close()
         new.close()
+
+
+def _answer_to_a_send_that_raises(exc, capsys):
+    handler = OkLineWebHandler.__new__(OkLineWebHandler)
+    handler.path = "/api/send"
+    handler.headers = {}
+    auth = type("Auth", (), {
+        "require_user": lambda self, cookie: {"id": "owner"},
+        "_is_god": lambda self, user: False,
+    })()
+    state = type("State", (), {
+        "web_auth": auth,
+        "enforce_api_rate_limit": lambda self, *args: None,
+    })()
+    handler.server = type("Server", (), {"state": state})()
+    handler._require_same_origin = lambda: None
+    answers = []
+
+    def dispatch(method, path, query):
+        raise exc
+
+    handler._dispatch = dispatch
+    handler._json = lambda data, status=200, headers=None: answers.append((data, status))
+    handler._handle("POST")
+    return answers, capsys.readouterr()
+
+
+def test_a_send_refused_for_its_letter_sealing_key_says_why(capsys):
+    # The chat needs Letter Sealing and LINE no longer takes the key the account signed
+    # in with (code 83). The session still works, so it is not a sign-in error; the page
+    # gets a code of its own that says to connect the account again.
+    from okline.exceptions import LineApiError
+
+    exc = LineApiError(
+        "invalid sender key", code=83, reason="invalid sender key",
+        path="/api/talk/thrift/Talk/TalkService/sendMessage",
+    )
+    answers, out = _answer_to_a_send_that_raises(exc, capsys)
+    assert answers == [
+        (
+            {"error": webapp_module._LINE_SENDER_KEY_TEXT, "code": "line_sender_key_invalid"},
+            HTTPStatus.CONFLICT,
+        )
+    ]
+    assert "code 83" in out.out + out.err and "Traceback" not in out.out + out.err
+    assert '"errors.line_sender_key_invalid"' in INDEX_HTML
+
+
+def test_another_line_api_error_is_still_a_server_error(capsys):
+    from okline.exceptions import LineApiError
+
+    answers, out = _answer_to_a_send_that_raises(
+        LineApiError("something else", code=10), capsys
+    )
+    assert answers == [
+        ({"error": "Unexpected server error.", "code": "server_error"},
+         HTTPStatus.INTERNAL_SERVER_ERROR)
+    ]
+    assert "Traceback" in out.out + out.err

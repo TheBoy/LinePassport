@@ -80,7 +80,7 @@ from .crm import CrmDatabase, CrmError, CrmService
 from .crm import routes as crm_routes
 from .crm.engine import CrmEngine
 from .entities import Group
-from .exceptions import LineAuthError, LineLoginRequired
+from .exceptions import LineApiError, LineAuthError, LineLoginRequired
 from .hmac_signer import LtsmBridge
 from .lineoa import (
     LineOAChannels,
@@ -6995,6 +6995,7 @@ INDEX_HTML = r"""<!doctype html>
       "errors.schedule_cut_ended": {th: "ไม่ได้ส่งอะไรเพิ่ม: งานนี้ถูกตัดกลางคันหลังจากทุกแชทถึงคิวไปแล้ว เหลือเพียงบันทึกผลการส่ง ดูผลได้ที่งานนี้ ถ้าต้องการส่งให้ทุกแชทอีกครั้ง ให้กดส่งอีกรอบ", en: "Nothing was sent: this send had been cut short after every chat had its turn, and only its end was left to write down. The schedule shows what it reached. Send it again to send to every chat."},
       "errors.schedules_unsaved": {th: "ยังไม่ได้ส่ง เพราะตอนนี้บันทึกงานส่งตามเวลาไม่ได้ โปรดลองอีกครั้งในอีกสักครู่", en: "Not sent: the schedules cannot be saved right now. Try again in a moment."},
       "errors.line_login_required": {th: "ต้องเข้าสู่ระบบ LINE ใหม่", en: "LINE login is required again."},
+      "errors.line_sender_key_invalid": {th: "ส่งไม่ได้: แชทนี้ต้องเข้ารหัส (Letter Sealing) แต่ LINE ไม่รับกุญแจเข้ารหัสของบัญชีนี้แล้ว ให้ไปที่ ตั้งค่า → จัดการบัญชี LINE กด “เชื่อมต่อใหม่” แล้วสแกน QR ด้วยบัญชีเดิม จากนั้นลองส่งอีกครั้ง", en: "Not sent: this chat needs Letter Sealing, and LINE no longer takes this account's encryption key. Go to Settings → LINE accounts, press Reconnect and scan the QR code with the same account, then send again."},
       "errors.line_account_mismatch": {th: "บัญชี LINE ที่สแกนไม่ตรงกับบัญชีเดิม กรุณาสแกนบัญชีเดิม หรือกดย้อนกลับแล้วเพิ่มเป็นบัญชีใหม่", en: "The scanned LINE account does not match. Scan the original account, or go back and add this as a new account."},
       "errors.network": {th: "ติดต่อเซิร์ฟเวอร์ไม่ได้", en: "Cannot reach the server."},
       "toast.using": {th: "กำลังใช้ {name}", en: "Using {name}"},
@@ -33943,6 +33944,24 @@ class OkLineWebHandler(BaseHTTPRequestHandler):
                 {"error": str(exc), "code": "line_login_required"},
                 HTTPStatus.UNAUTHORIZED,
             )
+        except LineApiError as exc:
+            if exc.code != _LINE_INVALID_SENDER_KEY:
+                _print_exc_quietly()
+                return self._json(
+                    {"error": "Unexpected server error.", "code": "server_error"},
+                    HTTPStatus.INTERNAL_SERVER_ERROR,
+                )
+            # The chat needs Letter Sealing and LINE no longer takes the key this account
+            # signed in with (it was set up again on the phone, for one). The session
+            # itself still works; a new QR sign-in brings a key LINE takes.
+            _print_quietly(
+                "LinePassport: LINE refused this account's Letter Sealing key (code 83); "
+                "connect the account again with a QR code."
+            )
+            return self._json(
+                {"error": _LINE_SENDER_KEY_TEXT, "code": "line_sender_key_invalid"},
+                HTTPStatus.CONFLICT,
+            )
         except StateFileError as exc:
             # A save refused to keep a state file safe: the log names the file, and the
             # page says what to do (restart LinePassport, or make room).
@@ -36112,6 +36131,13 @@ def _next_repeat_epoch(
 
 
 # What a run sets on its job as it starts (see WebState._execute_schedule).
+# LINE's answer to a sealed send whose sender key it no longer has for the account.
+_LINE_INVALID_SENDER_KEY = 83
+_LINE_SENDER_KEY_TEXT = (
+    "Not sent: this chat needs Letter Sealing, and LINE no longer takes this account's "
+    "encryption key. Connect the account again with a QR code, then send again."
+)
+
 _SCHEDULE_RUN_KEYS = ("running", "status", "runningSince", "runToken")
 
 
