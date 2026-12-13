@@ -165,6 +165,9 @@ class Transport:
         # if new credentials were obtained and the request should be retried.
         self._refresh_hook: Callable[[], bool] | None = None
         self._auth_failure_hook: Callable[[LineAuthError], None] | None = None
+        # Told of every other error LINE answers with (a refused send, say); it only
+        # watches, the error is raised as before.
+        self._api_error_hook: Callable[[LineApiError], None] | None = None
         self._refresh_lock = threading.RLock()
         # X-Hmac signer (lazily started Node bridge running ltsm.wasm).
         self._signer = signer
@@ -263,6 +266,14 @@ class Transport:
             self._auth_failure_hook(exc)
         except Exception:
             log.exception("authentication failure hook failed")
+
+    def _notify_api_error(self, exc: LineApiError) -> None:
+        if self._api_error_hook is None:
+            return
+        try:
+            self._api_error_hook(exc)
+        except Exception:
+            log.exception("API error hook failed")
 
     # -- header construction -------------------------------------------------
     def base_headers(self, *, with_access: bool = True) -> dict[str, str]:
@@ -589,7 +600,9 @@ class Transport:
                     raise LineMustUpgradeError(msg, **kwargs)
                 if code in AUTH_ERROR_CODES:
                     raise LineAuthError(msg, **kwargs)
-                raise LineApiError(msg, **kwargs)
+                error = LineApiError(msg, **kwargs)
+                self._notify_api_error(error)
+                raise error
             return self._unwrap(payload)
 
         # --- error path -----------------------------------------------------
@@ -609,7 +622,9 @@ class Transport:
             raise LineMustUpgradeError(msg, **kwargs)
         if resp.status_code in (401, 403) or code in AUTH_ERROR_CODES:
             raise LineAuthError(msg, **kwargs)
-        raise LineApiError(msg, **kwargs)
+        error = LineApiError(msg, **kwargs)
+        self._notify_api_error(error)
+        raise error
 
     def close(self) -> None:
         """Close the independent HMAC and E2EE bridge processes once each."""

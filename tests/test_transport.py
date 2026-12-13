@@ -222,6 +222,40 @@ class TestErrorMapping:
         assert err.status == 200
         assert err.path == PROFILE_PATH
 
+    def test_an_api_error_is_shown_to_the_error_hook_and_still_raised(self):
+        # LINE refuses a sealed send for the account's key (code 83) at HTTP 200, or
+        # answers an error with another status: the hook sees each once, and the
+        # caller still gets the error.
+        seen = []
+        for status, body in (
+            (200, {"message": "FAILED", "error": {"code": 83, "message": "invalid sender key"}}),
+            (500, {"error": {"code": 20, "message": "internal"}}),
+        ):
+            t = make_transport(lambda m, u, kw, s=status, b=body: FakeResp(s, b))
+            t._api_error_hook = seen.append
+            with pytest.raises(LineApiError) as ei:
+                t.call(PROFILE, [0])
+            assert seen[-1] is ei.value
+        assert [error.code for error in seen] == [83, 20]
+
+    def test_an_auth_error_or_a_failing_hook_does_not_reach_the_caller_wrongly(self):
+        seen = []
+        t = make_transport(lambda m, u, kw: FakeResp(401, {"error": {"code": 8}}))
+        t._api_error_hook = seen.append
+        with pytest.raises(LineAuthError):
+            t.call(PROFILE, [0])
+        assert seen == []  # (the auth failure hook is told of those)
+
+        def broken(exc):
+            raise RuntimeError("hook failed")
+
+        body = {"message": "FAILED", "error": {"code": 83, "message": "invalid sender key"}}
+        t = make_transport(lambda m, u, kw: FakeResp(200, body))
+        t._api_error_hook = broken
+        with pytest.raises(LineApiError) as ei:
+            t.call(PROFILE, [0])
+        assert ei.value.code == 83
+
     def test_non_ok_envelope_uses_message_when_no_error_block(self):
         t = make_transport(lambda m, u, kw: FakeResp(200, {"message": "NOPE"}))
         with pytest.raises(LineApiError) as ei:

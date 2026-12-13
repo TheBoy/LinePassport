@@ -1645,6 +1645,7 @@ def test_reconnect_replaces_session_without_changing_account_references(
                 "userid": "old-user-id",
                 "sessionState": "reauth_required",
                 "sessionError": "expired",
+                "sealKeyInvalidAt": "2026-12-11T20:03:00",
             }
         ]
         web_state.account_store.data["activeAccountId"] = account_id
@@ -1674,6 +1675,8 @@ def test_reconnect_replaces_session_without_changing_account_references(
         assert account["userid"] == "new-user-id"
         assert account["sessionState"] == "connected"
         assert "sessionError" not in account
+        assert "sealKeyInvalidAt" not in account  # (a new sign-in brings a key LINE takes)
+        assert new_api.transport._api_error_hook is not None
         assert web_state.schedules == [{"id": "job-1", "accountId": account_id}]
         assert loaded.tokens.access_token == "refreshed-access"
         assert loaded.tokens.refresh_token == "new-refresh"
@@ -7156,3 +7159,44 @@ def test_another_line_api_error_is_still_a_server_error(capsys):
          HTTPStatus.INTERNAL_SERVER_ERROR)
     ]
     assert "Traceback" in out.out + out.err
+
+
+def test_a_refused_letter_sealing_key_is_noted_on_the_account_once(web_state):
+    # LINE refuses a sealed send for the account's key: the account is noted (the page
+    # then asks for a new QR sign-in) and the bot log says so once. The session is not
+    # marked for a new sign-in, as it still works.
+    from okline.exceptions import LineApiError
+
+    _seed_account(web_state, "account-1")
+    send_path = "/api/talk/thrift/Talk/TalkService/sendMessage"
+    logged = []
+    web_state.append_bot_log = lambda action, **kw: logged.append((action, kw))
+
+    other = LineApiError("blocked", code=82, path=send_path)
+    elsewhere = LineApiError("invalid sender key", code=83, path="/api/talk/thrift/x/getE2EE")
+    for exc in (other, elsewhere):
+        web_state._note_line_api_error("account-1", exc)
+    assert "sealKeyInvalidAt" not in web_state.account_store.get("account-1")
+
+    refused = LineApiError("invalid sender key", code=83, path=send_path)
+    web_state._note_line_api_error("account-1", refused)
+    first = web_state.account_store.get("account-1")["sealKeyInvalidAt"]
+    web_state._note_line_api_error("account-1", refused)
+    account = web_state.account_store.get("account-1")
+    assert account["sealKeyInvalidAt"] == first
+    assert web_state.account_store.session_state("account-1") != "reauth_required"
+    assert [action for action, _ in logged] == ["line.seal_key.invalid"]
+    listed = web_state.account_store.list_accounts()[0]
+    assert listed["sealKeyInvalidAt"] == first
+    web_state._note_line_api_error("no-such-account", refused)  # (removed meanwhile)
+    assert len(logged) == 1
+
+
+def test_the_page_asks_for_a_new_qr_when_the_sealing_key_is_refused():
+    for key in ("seal.banner_title", "seal.banner_body", "seal.popup_title",
+                "seal.popup_body", "seal.why", "seal.ask_owner",
+                "botlog.action.line.seal_key.invalid"):
+        assert f'"{key}"' in INDEX_HTML
+    assert "function askSealKeyReconnect(accountId, again = false)" in INDEX_HTML
+    assert 'err.code === "line_sender_key_invalid"' in INDEX_HTML
+    assert "const fix = sealBroken ? SEAL_KEY_KEYS : reconnectKeys(account);" in INDEX_HTML

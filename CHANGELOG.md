@@ -428,6 +428,10 @@ All notable changes to OkLine are documented here. The format follows
   again on the phone), the session still works, so nothing warned about it.
   The page now says why the message was not sent and to reconnect the account
   with a QR code; the log has one line instead of a traceback.
+  The account is also marked the first time it happens: a window and a banner
+  ask to scan a new QR (once each time the account is opened, and again after
+  a send it refused), the bot log says so, and the mark goes with the next QR
+  sign-in. The account stays usable meanwhile, since its session still works.
 - **A God answer to a staff member's question was lost.** Answering it on the
   God page's "Unanswered" tab saved the answer under the staff member, where
   no shop's AI looked. It now joins the shop info of the staff member's team

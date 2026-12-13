@@ -75,7 +75,7 @@ def test_account_management_keeps_line_and_telegram_apart():
     assert INDEX_HTML.count('ACCOUNT_ADD_ACTIONS.push({\n      channel: "telegram"') == 2
     assert "accountChecklist(data.accounts" in _block("function renderTeam", "async function createStaff")
     # Lost connections use the account's own words (QR for LINE, token or sign-in for Telegram).
-    assert "const fix = reconnectKeys(account);" in INDEX_HTML
+    assert "const fix = sealBroken ? SEAL_KEY_KEYS : reconnectKeys(account);" in INDEX_HTML
     assert "baseReconnectKeysForTg = reconnectKeys" in INDEX_HTML
 
 

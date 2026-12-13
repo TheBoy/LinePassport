@@ -7121,6 +7121,7 @@ INDEX_HTML = r"""<!doctype html>
       "botlog.sender": {th: "ผู้ส่ง", en: "Sender"},
       "botlog.model": {th: "โมเดล", en: "Model"},
       "botlog.action.line.session.reauth_required": {th: "เซสชัน LINE ถูกยกเลิก", en: "LINE session requires reconnect"},
+      "botlog.action.line.seal_key.invalid": {th: "LINE ไม่รับกุญแจเข้ารหัสของบัญชี ต้องสแกน QR ใหม่", en: "LINE refused the account's encryption key; scan a new QR"},
       "botlog.action.line.session.refreshed": {th: "ต่ออายุการเชื่อมต่อ LINE แล้ว", en: "LINE session renewed"},
       "botlog.action.line.session.refresh_failed": {th: "ต่ออายุการเชื่อมต่อ LINE ไม่สำเร็จ", en: "LINE session renewal failed"},
       "toast.bot_logs_cleared": {th: "ล้าง บันทึกการทำงาน ทั้งหมดแล้ว", en: "Activity logs cleared"}
@@ -8860,6 +8861,7 @@ INDEX_HTML = r"""<!doctype html>
           if (!autoReconnect(accountId, data.status)) toast(t("toast.no_session_hint"), true);
           return;
         }
+        askSealKeyReconnect(accountId);
         await Promise.allSettled([loadConversationLists(), loadSchedules(), loadBotLogs()]);
       } finally {
         setAccountSwitchLoading(false);
@@ -8903,6 +8905,7 @@ INDEX_HTML = r"""<!doctype html>
         setAccountControls(Boolean(status.authenticated));
         if (autoReconnect(accountId, status)) return;
         if (!status.authenticated) return;
+        askSealKeyReconnect(accountId);
         if (loadData) {
             await Promise.allSettled([loadConversationLists(), loadSchedules(), loadBotLogs()]);
         }
@@ -9865,6 +9868,11 @@ INDEX_HTML = r"""<!doctype html>
         await loadMessages();
       } catch (err) {
         toastError(err);
+        if (err && err.code === "line_sender_key_invalid") {
+          // The server noted it on the account: show the banner, and the window again.
+          await refreshStatus(false).catch(() => {});
+          askSealKeyReconnect(accountId, true);
+        }
       } finally {
         state.sending = false;
         btn.textContent = label;
@@ -13285,16 +13293,57 @@ Response guidance: Say goodbye politely and invite the person to return with mor
       channelTag.textContent = account ? channelName(account) : "";
       channelTag.className = "mobile-account-channel" + (account ? " " + channelKey(account) : "");
       const lost = Boolean(accountId && accountIsDisconnected(accountId));
+      const sealBroken = Boolean(accountId && !lost && accountSealKeyBroken(account));
       const canFix = hasPermission("manage_accounts");
-      const fix = reconnectKeys(account);
-      $("accountReconnectButton").classList.toggle("hidden", !lost || !canFix);
-      $("reconnectBanner").classList.toggle("hidden", !lost);
+      const fix = sealBroken ? SEAL_KEY_KEYS : reconnectKeys(account);
+      $("accountReconnectButton").classList.toggle("hidden", !(lost || sealBroken) || !canFix);
+      $("reconnectBanner").classList.toggle("hidden", !(lost || sealBroken));
       $("reconnectBannerButton").classList.toggle("hidden", !canFix);
       setI18nText($("accountReconnectButton"), fix.button);
       setI18nText($("reconnectBannerButton"), fix.button);
       setI18nText($("reconnectBannerTitle"), fix.title);
       setI18nText($("reconnectBannerBody"), canFix ? fix.body : fix.ask);
       renderAccountPopover();
+    }
+
+    // LINE refused this account's Letter Sealing key: its session still works, but no
+    // message reaches a chat with Letter Sealing until a new QR sign-in.
+    const SEAL_KEY_KEYS = {button: "reconnect.button", title: "seal.banner_title", body: "seal.banner_body", ask: "seal.ask_owner"};
+
+    function accountSealKeyBroken(account) {
+      return Boolean(account && account.sealKeyInvalidAt && account.channel === "line"
+        && account.sessionState !== "reauth_required");
+    }
+
+    // Once per page load for each account (again after a send it refused): a window
+    // that says why and goes to the QR.
+    function askSealKeyReconnect(accountId, again = false) {
+      const account = (state.accounts || []).find((item) => item.id === accountId);
+      if (!accountSealKeyBroken(account) || state.sealKeyPopupOpen) return;
+      state.sealKeyAsked = state.sealKeyAsked || {};
+      if (state.sealKeyAsked[accountId] && !again) return;
+      state.sealKeyAsked[accountId] = true;
+      if (!hasPermission("manage_accounts")) {
+        toast(t("seal.ask_owner"), true);
+        return;
+      }
+      state.sealKeyPopupOpen = true;
+      openModal({
+        title: t("seal.popup_title"),
+        confirmKey: "reconnect.button",
+        cancelKey: "seal.later",
+        build: (body) => {
+          for (const key of ["seal.popup_body", "seal.popup_todo"]) {
+            const p = document.createElement("p");
+            p.textContent = t(key, {name: account.label || account.id});
+            body.appendChild(p);
+          }
+          return () => true;
+        }
+      }).then((ok) => {
+        state.sealKeyPopupOpen = false;
+        if (ok) openReconnect(account);
+      });
     }
 
     function accountIsDisconnected(accountId) {
@@ -13359,6 +13408,16 @@ Response guidance: Say goodbye politely and invite the person to return with mor
       };
       const at = account.sessionErrorAt ? Date.parse(account.sessionErrorAt) : NaN;
       const why = document.createElement("p");
+      if (accountSealKeyBroken(account)) {
+        why.textContent = t("seal.why", {name});
+        box.append(heading("reconnect.why_title"), why);
+        box.append(heading("reconnect.todo_title"), list("ol", ["reconnect.todo_1", "reconnect.todo_2", "reconnect.todo_3"]));
+        const keptSeal = document.createElement("p");
+        keptSeal.className = "reconnect-kept";
+        keptSeal.textContent = t("reconnect.kept");
+        box.appendChild(keptSeal);
+        return;
+      }
       why.textContent = noSession
         ? t("reconnect.why_no_session", {name})
         : (Number.isFinite(at) ? t("reconnect.why", {name, when: fmtEpoch(at / 1000)}) : t("reconnect.why_unknown_time", {name}));
@@ -16427,6 +16486,14 @@ Response guidance: Say goodbye politely and invite the person to return with mor
       "reconnect.todo_2": {th: "สแกน QR ด้านล่าง ต้องเป็นบัญชีเดิมเท่านั้น", en: "Scan the QR below — it must be the same account."},
       "reconnect.todo_3": {th: "ถ้ามีรหัส PIN ขึ้นบนหน้านี้ ให้กรอกในมือถือภายในเวลาที่กำหนด", en: "If a PIN appears here, enter it on the phone before it expires."},
       "reconnect.kept": {th: "งานส่งตามเวลา ข้อความสำเร็จรูป API และการตั้งค่าทั้งหมดยังอยู่ครบ ไม่ต้องตั้งใหม่", en: "Scheduled sends, patterns, APIs and settings are all kept — nothing to set up again."},
+      "seal.banner_title": {th: "บัญชีนี้ส่งข้อความในแชทที่เข้ารหัสไม่ได้", en: "This account can't send to chats with Letter Sealing"},
+      "seal.banner_body": {th: "LINE ไม่รับกุญแจเข้ารหัส (Letter Sealing) ของบัญชีนี้แล้ว ข้อความถึงแชทที่เข้ารหัสจะส่งไม่ออก จนกว่าจะสแกน QR เชื่อมต่อใหม่ด้วยบัญชีเดิม", en: "LINE no longer takes this account's Letter Sealing key. Messages to chats with Letter Sealing are not sent until you reconnect it by scanning a QR with the same account."},
+      "seal.ask_owner": {th: "LINE ไม่รับกุญแจเข้ารหัสของบัญชีนี้แล้ว แจ้งเจ้าของร้านให้กด “เชื่อมต่อใหม่” แล้วสแกน QR", en: "LINE no longer takes this account's encryption key. Ask the owner to press Reconnect and scan the QR."},
+      "seal.popup_title": {th: "ต้องสแกน QR ใหม่", en: "Scan a new QR code"},
+      "seal.popup_body": {th: "LINE ไม่รับกุญแจเข้ารหัส (Letter Sealing) ของบัญชี “{name}” แล้ว ข้อความถึงแชทที่เข้ารหัสจะส่งไม่ออก", en: "LINE no longer takes the Letter Sealing key of “{name}”. Messages to chats with Letter Sealing are not sent."},
+      "seal.popup_todo": {th: "กด “เชื่อมต่อใหม่” แล้วสแกน QR ด้วยแอป LINE ของบัญชีเดิม งานส่งตามเวลาและการตั้งค่าทั้งหมดยังอยู่เหมือนเดิม", en: "Press Reconnect and scan the QR with the LINE app of the same account. Schedules and all settings stay as they are."},
+      "seal.later": {th: "ไว้ทีหลัง", en: "Later"},
+      "seal.why": {th: "LINE ไม่รับกุญแจเข้ารหัส (Letter Sealing) ของบัญชี “{name}” แล้ว มักเกิดหลังติดตั้งแอป LINE ใหม่หรือย้ายเครื่อง การสแกน QR ใหม่จะได้กุญแจที่ LINE รับ", en: "LINE no longer takes the Letter Sealing key of “{name}”. This usually follows reinstalling LINE or moving it to a new phone. A new QR sign-in brings a key LINE takes."},
       "jobs.title": {th: "ส่งตามเวลา", en: "Scheduled sends"},
       "hub.hint_jobs": {th: "งานที่ระบบจะส่งข้อความให้เองตามเวลาที่ตั้งไว้ เปิด/ปิดได้ที่สวิตช์ของแต่ละงาน", en: "Jobs the system sends by itself at the times you set. Turn each one on or off with its switch."},
       "hub.hint_patterns": {th: "ข้อความที่บันทึกไว้ใช้ซ้ำ ติ๊กเลือกได้ตอนสร้างงาน ถ้าเลือกหลายข้อความระบบจะสุ่มส่ง", en: "Saved texts to reuse. Tick them when creating a job; with several, one is picked at random."},
@@ -21457,6 +21524,25 @@ class AccountStore:
                 return changed
         return False
 
+    def mark_seal_key_invalid(self, account_id: str) -> bool:
+        """Note that LINE refused this account's Letter Sealing key; True on transition.
+
+        The session still works (chats without Letter Sealing still send, messages
+        still come in), so the account is not marked for a new sign-in: the page asks
+        to scan a new QR, which brings a key LINE takes, and that clears the note.
+        """
+        with self.lock:
+            for account in self.data.get("accounts", []):
+                if not isinstance(account, dict) or account.get("id") != account_id:
+                    continue
+                if account.get("sealKeyInvalidAt"):
+                    return False
+                account["sealKeyInvalidAt"] = _now_iso()
+                account["updatedAt"] = _now_iso()
+                self.save()
+                return True
+        return False
+
     def set_channel_problem(self, account_id: str, problem: str) -> None:
         """Note (or clear) why a non-LINE account gets no chats, e.g. "chat_off"."""
         with self.lock:
@@ -22946,6 +23032,9 @@ class WebState:
             api.transport._auth_failure_hook = (
                 lambda exc: self._handle_account_auth_failure(account_id, exc)
             )
+            api.transport._api_error_hook = (
+                lambda exc: self._note_line_api_error(account_id, exc)
+            )
 
     def _stored_session_e2ee(self, token_file: str) -> dict[str, Any] | None:
         from .session import Session
@@ -23059,6 +23148,24 @@ class WebState:
             detail="revived after expiry" if revived else "renewed before expiry",
         )
         return True
+
+    def _note_line_api_error(self, account_id: str, exc: LineApiError) -> None:
+        # A sealed send LINE refused for the account's key (code 83): every send to a
+        # chat with Letter Sealing fails the same way until the account signs in again.
+        if exc.code != _LINE_INVALID_SENDER_KEY:
+            return
+        if not str(exc.path or "").endswith("/sendMessage"):
+            return
+        if self.account_store.mark_seal_key_invalid(account_id):
+            self.append_bot_log(
+                "line.seal_key.invalid",
+                listed_only=True,
+                account_id=account_id,
+                ok=False,
+                detail="LINE refused this account's Letter Sealing key (code 83). "
+                "Connect the account again with a QR code.",
+                data={"code": exc.code},
+            )
 
     def _handle_account_auth_failure(
         self, account_id: str, exc: LineAuthError
@@ -23440,6 +23547,8 @@ class WebState:
                 existing["sessionState"] = "connected"
                 existing.pop("sessionError", None)
                 existing.pop("sessionErrorAt", None)
+                # A new sign-in brings a Letter Sealing key LINE takes.
+                existing.pop("sealKeyInvalidAt", None)
                 existing["updatedAt"] = _now_iso()
                 self.account_store.data["activeAccountId"] = account_id
                 self.account_store.save()
